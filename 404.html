@@ -4,12 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Central de Estudos mudou de endereço</title>
-  <script>location.replace('https://jrsezar.github.io/centraldeestudos/sefaz/' + location.hash);</script>
   <style>body{font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;line-height:1.5}</style>
+  <script>
+  // Leva o progresso salvo neste aparelho para o endereço novo, pelo fragmento da URL (não vai a nenhum servidor).
+  (function () {
+    var NOVO = 'https://centraldeestudos.github.io/sefaz/';
+    var dados = {}, n = 0;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('cde:') === 0) { dados[k] = localStorage.getItem(k); n++; } } } catch (e) {}
+    var destino = NOVO + location.hash;
+    if (n) {
+      try {
+        var bytes = new TextEncoder().encode(JSON.stringify(dados)), bin = '';
+        for (var j = 0; j < bytes.length; j++) bin += String.fromCharCode(bytes[j]);
+        var pacote = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        if (pacote.length < 1800000) destino = NOVO + '#migrar=' + pacote;
+      } catch (e) {}
+    }
+    location.replace(destino);
+  })();
+  </script>
 </head>
 <body>
   <h1>A Central de Estudos mudou de endereço</h1>
-  <p>Novo link: <a href="https://jrsezar.github.io/centraldeestudos/sefaz/">jrsezar.github.io/centraldeestudos/sefaz</a></p>
-  <p>Seu progresso continua salvo neste aparelho.</p>
+  <p>Novo link: <a href="https://centraldeestudos.github.io/sefaz/">centraldeestudos.github.io/sefaz</a></p>
+  <p>Seu progresso salvo neste aparelho é levado junto.</p>
 </body>
 </html>
